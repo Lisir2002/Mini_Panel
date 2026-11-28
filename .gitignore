@@ -1,0 +1,44 @@
+# ---- 私钥与证书 ----
+# 用 scripts/gen-certs.sh / sign-agent.sh 自行生成，切勿入库
+certs/
+*.key
+*.crt
+*.pem
+*.p12
+*.pfx
+
+# ---- 编译产物 ----
+bin/
+*.exe
+*.dll
+*.so
+*.test
+
+# ---- 前端依赖 ----
+node_modules/
+web/node_modules/
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+*.tsbuildinfo
+
+# ---- 运行数据 ----
+data/
+*.db
+*.db-shm
+*.db-wal
+*.log
+logs/
+
+# ---- 环境与密钥文件 ----
+.env
+.env.*
+!.env.example
+secrets.env
+
+# ---- 编辑器 / 系统 ----
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo

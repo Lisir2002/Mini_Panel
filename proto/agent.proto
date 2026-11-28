@@ -1,0 +1,68 @@
+syntax = "proto3";
+package agent.v1;
+option go_package = "cloudpanel/gen/agentv1;agentv1";
+
+// Agent 与 Server 之间的双向流服务
+service AgentService {
+  rpc Channel(stream Envelope) returns (stream Envelope);
+}
+
+message Envelope {
+  string host_id = 1;
+  enum Kind {
+    UNKNOWN         = 0;
+    REGISTER        = 1;
+    HEARTBEAT       = 2;
+    METRICS         = 3;
+    COMMAND         = 4;
+    COMMAND_RESULT  = 5;
+  }
+  Kind kind = 2;
+  oneof payload {
+    RegisterRequest register      = 3;
+    Heartbeat       heartbeat     = 4;
+    MetricsBatch    metrics       = 5;
+    Command         command       = 6;
+    CommandResult   command_result = 7;
+  }
+}
+
+message RegisterRequest {
+  string host_id  = 1;
+  string hostname = 2;
+  string os       = 3;
+  string arch     = 4;
+  string version  = 5;
+  repeated string tags = 6;
+}
+
+message Heartbeat { int64 timestamp = 1; }
+
+message MetricsBatch {
+  int64  timestamp     = 1;
+  double cpu_usage     = 2;
+  double mem_total     = 3;
+  double mem_used      = 4;
+  double mem_usage     = 5;
+  double disk_total    = 6;
+  double disk_used     = 7;
+  double disk_usage    = 8;
+  double net_rx_bytes  = 9;
+  double net_tx_bytes  = 10;
+  int32  process_count = 11;
+  double load1         = 12;
+  int64  uptime        = 13;
+}
+
+message Command {
+  string id = 1;
+  string action = 2;
+  map<string, string> params = 3;
+}
+
+message CommandResult {
+  string id      = 1;
+  int32  code    = 2;
+  string message = 3;
+  string data    = 4;
+}
